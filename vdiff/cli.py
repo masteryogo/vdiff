@@ -12,6 +12,8 @@ from vdiff import __version__
 from vdiff.adapters.git_watcher import watch_git_repo
 from vdiff.adapters.hook_handler import process_hook_payload
 from vdiff.adapters.installer import (
+    get_antigravity_skill_path,
+    get_claude_command_path,
     install_antigravity,
     install_claude,
     uninstall_antigravity,
@@ -79,36 +81,46 @@ def _cmd_send(args: argparse.Namespace) -> int:
 
 def _cmd_install(args: argparse.Namespace) -> int:
     project_dir = Path(args.project) if args.project else None
-    if args.agent == "antigravity":
-        path, data = install_antigravity(
-            project_dir=project_dir,
-            dry_run=args.dry_run,
-        )
-    else:
-        path, data = install_claude(
-            project_dir=project_dir,
-            dry_run=args.dry_run,
-        )
+    targets = ["antigravity", "claude"] if args.agent == "all" else [args.agent]
 
-    if args.dry_run:
-        print(f"[dry-run] Arquivo destino: {path}")
-        print(json.dumps(data, indent=2, ensure_ascii=False))
-    else:
-        print(f"Hooks do {args.agent} instalados em: {path}")
+    for target in targets:
+        if target == "antigravity":
+            path, data = install_antigravity(
+                project_dir=project_dir,
+                dry_run=args.dry_run,
+            )
+            extra = get_antigravity_skill_path(project_dir)
+        else:
+            path, data = install_claude(
+                project_dir=project_dir,
+                dry_run=args.dry_run,
+            )
+            extra = get_claude_command_path(project_dir)
+
+        if args.dry_run:
+            print(f"[dry-run] ({target}) Hooks destino: {path}")
+            print(f"[dry-run] ({target}) Skill/Comando destino: {extra}")
+            print(json.dumps(data, indent=2, ensure_ascii=False))
+        else:
+            print(f"[{target}] Hooks instalados em: {path}")
+            print(f"[{target}] Skill/Comando instalado em: {extra}")
     return 0
 
 
 def _cmd_uninstall(args: argparse.Namespace) -> int:
     project_dir = Path(args.project) if args.project else None
-    if args.agent == "antigravity":
-        path, removed = uninstall_antigravity(project_dir=project_dir)
-    else:
-        path, removed = uninstall_claude(project_dir=project_dir)
+    targets = ["antigravity", "claude"] if args.agent == "all" else [args.agent]
 
-    if removed:
-        print(f"Hooks do vdiff removidos de: {path}")
-    else:
-        print(f"Nenhum hook do vdiff encontrado em: {path}")
+    for target in targets:
+        if target == "antigravity":
+            path, removed = uninstall_antigravity(project_dir=project_dir)
+        else:
+            path, removed = uninstall_claude(project_dir=project_dir)
+
+        if removed:
+            print(f"[{target}] Hooks e skill/comando do vdiff removidos ({path})")
+        else:
+            print(f"[{target}] Nenhum hook ou skill do vdiff encontrado em: {path}")
     return 0
 
 
@@ -164,13 +176,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_send.add_argument("--host", default=DEFAULT_HOST)
     p_send.add_argument("--port", type=int, default=get_default_port())
 
-    p_inst = sub.add_parser("install", help="Configura hooks automaticamente para um code agent")
-    p_inst.add_argument("agent", choices=["antigravity", "claude"])
+    p_inst = sub.add_parser("install", help="Configura hooks e skill/slash command para um code agent")
+    p_inst.add_argument("agent", choices=["antigravity", "claude", "all"])
     p_inst.add_argument("--project", metavar="DIR", help="Instalar apenas no projeto (default: global)")
     p_inst.add_argument("--dry-run", action="store_true", help="Apenas exibir o JSON sem salvar")
 
-    p_uninst = sub.add_parser("uninstall", help="Remove hooks do vdiff de um code agent")
-    p_uninst.add_argument("agent", choices=["antigravity", "claude"])
+    p_uninst = sub.add_parser("uninstall", help="Remove hooks e skill/slash command do vdiff")
+    p_uninst.add_argument("agent", choices=["antigravity", "claude", "all"])
     p_uninst.add_argument("--project", metavar="DIR", help="Remover da config do projeto (default: global)")
 
     return parser

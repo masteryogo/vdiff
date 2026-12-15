@@ -95,18 +95,25 @@ def test_installer_preserves_existing_hooks_and_uninstalls_cleanly(tmp_path: Pat
     saved = json.loads(path.read_text(encoding="utf-8"))
     assert "other-hook" in saved
     assert "vdiff" in saved
+    agy_skill = tmp_path / ".agents" / "skills" / "vdiff" / "SKILL.md"
+    assert agy_skill.is_file()
+    assert "new-tab" in agy_skill.read_text(encoding="utf-8")
 
     _, removed = uninstall_antigravity(project_dir=tmp_path)
     assert removed is True
     after = json.loads(path.read_text(encoding="utf-8"))
     assert "other-hook" in after
     assert "vdiff" not in after
+    assert not agy_skill.exists()
 
     # Claude
     c_path, _ = install_claude(project_dir=tmp_path, command="vdiff")
     c_saved = json.loads(c_path.read_text(encoding="utf-8"))
     assert len(c_saved["hooks"]["PreToolUse"]) == 1
     assert len(c_saved["hooks"]["Stop"]) == 1
+    claude_cmd = tmp_path / ".claude" / "commands" / "vdiff.md"
+    assert claude_cmd.is_file()
+    assert "new-tab" in claude_cmd.read_text(encoding="utf-8")
 
     # Idempotencia ao instalar 2x
     install_claude(project_dir=tmp_path, command="vdiff")
@@ -117,3 +124,4 @@ def test_installer_preserves_existing_hooks_and_uninstalls_cleanly(tmp_path: Pat
     assert c_removed is True
     c_after = json.loads(c_path.read_text(encoding="utf-8"))
     assert c_after["hooks"]["PreToolUse"] == []
+    assert not claude_cmd.exists()
