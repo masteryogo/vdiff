@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vdiff"
+version = "0.1.0"
+description = "Terminal diff viewer estilo VS Code para code agents (Antigravity, Claude Code, Codex)"
+requires-python = ">=3.11"
+dependencies = [
+    "textual>=1.0.0",
+    "pygments>=2.17.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+]
+
+[project.scripts]
+vdiff = "vdiff.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["vdiff"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

@@ -1,0 +1,163 @@
+/* Tema VS Code Dark+ para o vdiff */
+
+Screen {
+    background: #1e1e1e;
+    color: #d4d4d4;
+}
+
+#topbar {
+    dock: top;
+    height: 3;
+    background: #252526;
+    border-bottom: solid #3c3c3c;
+    padding: 0 2 0 1;
+    layout: horizontal;
+    align: left middle;
+}
+
+#btn-toggle-sidebar {
+    min-width: 3;
+    width: 3;
+    height: 1;
+    margin: 0 1 0 0;
+    padding: 0;
+    border: none;
+    background: #3c3c3c;
+    color: #d4d4d4;
+}
+
+#btn-toggle-sidebar:hover {
+    background: #094771;
+    color: #ffffff;
+}
+
+#topbar-file {
+    width: 1fr;
+    content-align: left middle;
+    color: #ffffff;
+    text-style: bold;
+}
+
+#topbar-meta {
+    width: auto;
+    content-align: right middle;
+    color: #cccccc;
+}
+
+#main-body {
+    layout: horizontal;
+    height: 1fr;
+    background: #1e1e1e;
+}
+
+#sidebar {
+    width: 34;
+    background: #252526;
+    border-right: solid #3c3c3c;
+    layout: vertical;
+}
+
+#sidebar.hidden {
+    display: none;
+}
+
+#sidebar-header {
+    height: 2;
+    padding: 0 1;
+    background: #2d2d2d;
+    color: #bbbbbb;
+    text-style: bold;
+    content-align: left middle;
+    border-bottom: solid #3c3c3c;
+}
+
+#diff-tree {
+    height: 1fr;
+    background: #252526;
+    color: #cccccc;
+    padding: 0 1;
+    scrollbar-size: 1 1;
+}
+
+#diff-tree > .tree--guides {
+    color: #3c3c3c;
+}
+
+#diff-tree > .tree--guides-hover {
+    color: #5a5a5a;
+}
+
+#diff-tree > .tree--cursor {
+    background: #094771;
+    color: #ffffff;
+}
+
+#diff-tree > .tree--highlight {
+    background: #2a2d2e;
+}
+
+#diff-container {
+    width: 1fr;
+    height: 1fr;
+    background: #1e1e1e;
+    scrollbar-size: 1 1;
+}
+
+#diff-content {
+    width: auto;
+    min-width: 100%;
+    padding: 0;
+    background: #1e1e1e;
+}
+
+#empty-state {
+    width: 1fr;
+    height: 1fr;
+    content-align: center middle;
+    color: #858585;
+    padding: 2 4;
+}
+
+#statusbar {
+    dock: bottom;
+    height: 1;
+    background: #007acc;
+    color: #ffffff;
+    padding: 0 2;
+    layout: horizontal;
+}
+
+#status-left {
+    width: 1fr;
+    color: #ffffff;
+}
+
+#status-right {
+    width: auto;
+    color: #ffffff;
+}
+
+#actionbar {
+    dock: bottom;
+    height: 1;
+    background: #181818;
+    layout: horizontal;
+    overflow-x: auto;
+    scrollbar-size: 0 0;
+}
+
+.action-btn {
+    min-width: 0;
+    width: auto;
+    height: 1;
+    padding: 0 1;
+    margin: 0;
+    border: none;
+    background: #181818;
+    color: #cccccc;
+}
+
+.action-btn:hover {
+    background: #094771;
+    color: #ffffff;
+}
